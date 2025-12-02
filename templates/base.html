@@ -28,8 +28,8 @@
                     {% endif %}
                 </ul>
 
-                <!-- Search Form in Navbar (Between Home and Login) - Hide on login/register pages -->
-                {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' %}
+                <!-- Search Form in Navbar (Between Home and Login) - Hide on login/register/saved_articles pages -->
+                {% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'register' and request.resolver_match.url_name != 'saved_articles' %}
                 <form class="d-flex mx-3" method="get" action="{% url 'home' %}">
                     <input class="form-control me-2" type="search" placeholder="Search global news..."
                         aria-label="Search" name="q" value="{{ request.GET.q|default:'' }}" style="min-width: 300px;">
